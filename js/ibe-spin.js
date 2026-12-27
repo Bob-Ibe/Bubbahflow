@@ -66,7 +66,7 @@
       ctx.globalAlpha = 1;
       // de lichtveeg over het glas loopt gelijk op met de kop
       btn.style.setProperty('--sheen', (clamp(head) * 140 - 20).toFixed(1) + '%');
-      btn.style.setProperty('--sheen-a', (clamp(head / 0.1) * clamp((1.02 - head) / 0.12) * 0.95).toFixed(3));
+      btn.style.setProperty('--sheen-a', (clamp(head / 0.1) * clamp((1.02 - head) / 0.12) * 0.5).toFixed(3));
       if (!hit && g > 0.8) { hit = true; btn.classList.remove('hit'); void btn.offsetWidth; btn.classList.add('hit'); }
       if (t < opt.dur + 0.1) requestAnimationFrame(frame);
       else { ctx.clearRect(0, 0, W, H); btn.style.setProperty('--sheen-a', 0); start = -1; }
