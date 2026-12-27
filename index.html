@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- zelfde letters als ai.ibemotion.nl -->
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Doto:wght@600;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ibe-fx.css?v=17">
-<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/ibe-fx.css?v=18">
+<link rel="stylesheet" href="css/site.css?v=18">
 </head>
 <body>
 
@@ -79,9 +79,9 @@
   <footer>bubbahflow.nl · IBE MOTION</footer>
 </div>
 
-<script src="js/lion-mask.js?v=17"></script>
-<script src="js/ibe-fx.js?v=17"></script>
-<script src="js/ibe-spin.js?v=17"></script>
+<script src="js/lion-mask.js?v=18"></script>
+<script src="js/ibe-fx.js?v=18"></script>
+<script src="js/ibe-spin.js?v=18"></script>
 <script>
 /* ---------- links: hier vul je alles in ---------- */
 var LINKS = {
@@ -142,21 +142,21 @@ document.querySelectorAll("[data-link]").forEach(function (a) {
     var o = off.getContext("2d"); o.fillStyle = o.strokeStyle = "#fff"; SHAPES[c.dataset.icon](o);
     var px = o.getImageData(0, 0, S, S).data, pts = [];
     for (var y = STEP / 2; y < S; y += STEP) for (var x = STEP / 2; x < S; x += STEP) if (px[((y | 0) * S + (x | 0)) * 4 + 3] > 110) pts.push([x, y]);
-    // één laag stippen op een bolle vorm, zodat het icoon echt in 3D draait zonder dubbele laag;
+    // één vlakke laag stippen die recht om zijn verticale as draait, zonder bolling of kanteling;
     // om de paar seconden zwermen de stippen uit tot een draaiende bol en vormen ze het icoon opnieuw
     var x = c.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false, phase = n * 1.9, F = 520, R = 92, N = pts.length;
     var ball = pts.map(function (p, i) { var v = 1 - 2 * (i + 0.5) / N, r = Math.sqrt(1 - v * v), g = i * 2.39996; return [Math.cos(g) * r * 74, v * 74, Math.sin(g) * r * 74]; });
-    function ease(u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+    function ease(u) { u = Math.max(0, Math.min(1, u)); return u * u * u * (u * (u * 6 - 15) + 10); }
     function draw(t) {
       var dpr = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, k = w / S;
       if (c.width !== Math.round(w * dpr)) c.width = c.height = Math.round(w * dpr);
       x.setTransform(dpr * k, 0, 0, dpr * k, 0, 0); x.clearRect(0, 0, S, S); x.fillStyle = "#e83442";
-      var a = still ? 0.5 : t * 0.0008 + phase, ca = Math.cos(a), sa = Math.sin(a), tilt = Math.sin(t * 0.0005 + phase) * 0.25, ct = Math.cos(tilt), st = Math.sin(tilt);
-      var cyc = still ? 0 : ((t * 0.001 + n * 3.5) % 7) / 7;   // 7 seconden per ronde: icoon, bol, icoon
+      var a = still ? 0.5 : t * 0.0008 + phase, ca = Math.cos(a), sa = Math.sin(a), tilt = 0, ct = Math.cos(tilt), st = Math.sin(tilt);
+      var cyc = still ? 0 : ((t * 0.001 + n * 4.5) % 9) / 9;   // 9 seconden per ronde: icoon, bol, icoon
       for (var i = 0; i < N; i++) {
-        var sx = (pts[i][0] - S / 2) * 0.82, sy = (pts[i][1] - S / 2) * 0.82, rr = (sx * sx + sy * sy) / (R * R), sz = 30 * (1 - rr);
-        var lag = (i % 97) / 97 * 0.12, u = cyc - lag, m = u < 0.62 ? 0 : u < 0.74 ? ease((u - 0.62) / 0.12) : u < 0.84 ? 1 : u < 0.96 ? 1 - ease((u - 0.84) / 0.12) : 0;
-        var q = ball[i], sw = Math.sin(m * Math.PI) * 16, wob = Math.sin(t * 0.0021 + i * 0.7) * 1.6;
+        var sx = (pts[i][0] - S / 2) * 0.82, sy = (pts[i][1] - S / 2) * 0.82, sz = 0;
+        var lag = i / N * 0.08, u = cyc - lag, m = ease((u - 0.44) / 0.2) - ease((u - 0.7) / 0.2);   // elke stip is klaar voor de ronde opnieuw begint
+        var q = ball[i], sw = Math.sin(m * Math.PI) * 10, wob = 0;
         var px = sx + (q[0] - sx) * m + Math.sin(i * 1.3) * sw, py = sy + (q[1] - sy) * m + Math.cos(i * 2.1) * sw, pz = sz + (q[2] - sz) * m + wob;
         var X = px * ca + pz * sa, Z = pz * ca - px * sa, Y = py * ct - Z * st; Z = py * st + Z * ct;
         var p = F / (F - Z), d = Math.max(0, Math.min(1, 0.5 + Z / 170));
