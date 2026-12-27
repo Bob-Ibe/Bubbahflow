@@ -68,8 +68,8 @@ section { padding: clamp(64px, 9vw, 120px) 0; text-align: center; }
 .avatar { display: block; width: 120px; height: 120px; margin: 0 auto 20px; border-radius: var(--radius); object-fit: cover; box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
 .name { margin-bottom: 14px; font: 500 clamp(18px, 2vw, 22px) var(--font-display); letter-spacing: -.02em; color: #a4aab7; }
 .hero h1 { font: 600 clamp(30px, 4vw, 48px)/1.06 var(--font-display); letter-spacing: -.035em; margin: 0 auto 16px; max-width: 17ch; text-wrap: balance; }
-.socials { display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; }
-.socials a { display: flex; padding: 6px; color: #a4aab7; transition: color .2s, transform .2s; }
+.socials { display: flex; justify-content: center; gap: 6px; margin: -5px 0 19px; }
+.socials a { display: flex; padding: 11px; color: #a4aab7; transition: color .2s, transform .2s; }
 .socials a:hover { color: #fff; transform: translateY(-2px); }
 .socials svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
