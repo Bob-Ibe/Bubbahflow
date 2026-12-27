@@ -8,7 +8,7 @@
   var clamp = function (x) { return Math.min(1, Math.max(0, x)); };
   var mix = function (a, b, t) { return 'rgb(' + ((a[0] + (b[0] - a[0]) * t) | 0) + ',' + ((a[1] + (b[1] - a[1]) * t) | 0) + ',' + ((a[2] + (b[2] - a[2]) * t) | 0) + ')'; };
   var heatCol = function (h) { return h < 0.5 ? mix(DEEP, RED, h / 0.5) : mix(RED, WHITE, (h - 0.5) / 0.5); };
-  var glide = function (t) { return 0.12 * t + 0.88 * Math.pow(t, 2.6); }; // traag binnenkomen, daarna versnellen
+  var glide = function (t) { return 0.3 * t + 0.7 * Math.pow(t, 2.4); }; // traag binnenkomen, daarna versnellen
   var rnd = function (i, k) { var s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
   function IBESpin(host, opt) {
