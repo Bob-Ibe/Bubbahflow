@@ -12,7 +12,7 @@
   var rnd = function (i, k) { var s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 
   function IBESpin(host, opt) {
-    opt = Object.assign({ wait: 0, every: 7, dur: 2.9, turns: 2.5, strands: 3, trail: 0.55, gap: 12, sparks: 70, gusts: 30 }, opt || {});
+    opt = Object.assign({ wait: 0, every: 9, dur: 4.2, turns: 2.5, strands: 3, trail: 0.55, gap: 12, sparks: 70, gusts: 30 }, opt || {});
     var btn = host.querySelector('.btn'), cv = document.createElement('canvas'), ctx = cv.getContext('2d');
     host.appendChild(cv);
     var PAD = 46, PADX = 96, dpr = 1, bw = 0, bh = 0, start = -1, hit = false, seen = false, timer = 0, PER = 150;
@@ -47,7 +47,7 @@
       }
       for (var i = 0; i < opt.sparks; i++) { // vonkjes die van het spoor af springen en knipperen
         var u2 = rnd(i, 4), s2 = head - u2 * 0.5;
-        if (s2 < 0 || s2 > 1 || Math.sin(t * 18 + i) < 0) continue;
+        if (s2 < 0 || s2 > 1 || Math.sin(t * 12 + i) < 0) continue;
         var t2 = s2 * opt.turns * PI2 + rnd(i, 5) * PI2;
         dot(x0 + s2 * span, cy + Math.sin(t2) * (RY + u2 * rnd(i, 6) * 24 * k), Math.cos(t2), (1 - u2) * 0.8, 0.7 * k, 0.9);
       }
